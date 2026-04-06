@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PosterHouse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app">
+      <header class="header">
+        <div class="logo">POSTERHOUSE</div>
+        <div class="tagline">Movie Poster Browser · TMDb</div>
+      </header>
+
+      <section class="controls">
+        <input
+          id="apiKey"
+          class="api-input"
+          type="password"
+          placeholder="TMDb API Key (v3)"
+          autocomplete="off"
+        />
+
+        <div class="mode-tabs" role="tablist" aria-label="Modo de búsqueda">
+          <button id="movieTab" class="tab active" type="button">Películas</button>
+          <button id="collectionTab" class="tab" type="button">Colecciones</button>
+        </div>
+
+        <div id="movieControls" class="search-wrap">
+          <input
+            id="query"
+            class="search-input"
+            placeholder="Buscar película..."
+            autocomplete="off"
+          />
+          <button id="searchBtn" class="btn" type="button">Buscar</button>
+          <button id="backBtn" class="btn-ghost hidden" type="button">← Volver</button>
+        </div>
+
+        <div id="collectionControls" class="search-wrap hidden">
+          <input
+            id="collectionId"
+            class="search-input"
+            placeholder="ID de colección (ej: 10, 119)"
+            autocomplete="off"
+          />
+          <button id="collectionBtn" class="btn" type="button">Cargar</button>
+        </div>
+      </section>
+
+      <div id="error" class="error-msg hidden" role="alert"></div>
+      <div id="resultsMeta" class="results-meta hidden"></div>
+      <main id="content"></main>
+    </div>
+
+    <div id="modalBg" class="modal-bg hidden" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <img id="modalImg" class="modal-img" alt="Poster ampliado" />
+        <div class="modal-info">
+          <div id="modalTitle" class="modal-title">Poster</div>
+          <div id="modalMeta" class="modal-meta"></div>
+          <div class="modal-actions">
+            <button id="downloadSelectedBtn" class="btn" type="button">↓ Descargar original</button>
+            <button id="closeModalBtn" class="btn-ghost" type="button">Cerrar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
